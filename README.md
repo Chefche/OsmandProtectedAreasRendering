@@ -1,7 +1,11 @@
-Renders objects complying to boundary=protected_area && protect_class=14 as displayed by e.g. ![www.xctrails.org](https://www.xctrails.org/schongebiete/SchongebieteWMSLayer.html).
+The official source for the forest and wildlife sanctuary data previously provided by the DAV is <a href="https://digitizetheplanet.org/">digitizetheplanet.org</a>. The DAV maintains its database there and OSM is then updated on this basis.<br>
+These areas are tagged with boundary=protected_area and protect_class=14 and various access tags as displayed by e.g. <a href="https://www.xctrails.org/schongebiete/SchongebieteWMSLayer.html">www.xctrails.org</a>.<br>
+OSMAnd keeps from the various conditional and seasonal access tags only access=no and access=yes or no access tag at all.
 
-Red if access=no, green if access=yes, else yellow.
-
+Thus, the following extended rendering styles mark objects complying to boundary=protected_area and protect_class=14 in<br>
+red if access=no, <br>
+green if access=yes, <br>
+else yellow.<br>
 Shading of the polygons can be switched on or off.
 
 <table>
