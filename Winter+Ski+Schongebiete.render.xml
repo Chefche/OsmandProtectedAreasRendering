@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<renderingStyle name="Schongebiete" depends="skimap" defaultColor="#ebe7e4" version="2">
+
+	<renderingConstant name="null" value="#00000000"/>
+
+	<!-- polygons are switched off, only borders of protected areas are displayed -->
+	<renderingConstant name="true_no_day_2" value="#dfff0000"/>
+	<renderingConstant name="true_no_night_2" value="#9fff0000"/>
+
+	<renderingConstant name="true_day_2" value="#dfff8f00"/>
+	<renderingConstant name="true_night_2" value="#9fffaf00"/>
+
+	<renderingConstant name="true_yes_day_2" value="#af00bf00"/>
+	<renderingConstant name="true_yes_night_2" value="#9f00ff00"/>
+
+	<!-- polygons are switched on, protected areas are shaded -->
+	<renderingConstant name="false_no_day" value="#4fff0000"/>
+	<renderingConstant name="false_no_night" value="#2fff0000"/>
+	<renderingConstant name="false_no_day_2" value="#8fbf0000"/>
+	<renderingConstant name="false_no_night_2" value="#8fff0000"/>
+
+	<renderingConstant name="false_day" value="#4fff8f00"/>
+	<renderingConstant name="false_night" value="#3fff8f00"/>
+	<renderingConstant name="false_day_2" value="#8fbf5f00"/>
+	<renderingConstant name="false_night_2" value="#8fffaf00"/>
+
+	<renderingConstant name="false_yes_day" value="#4f00ff00"/>
+	<renderingConstant name="false_yes_night" value="#3f00ff00"/>
+	<renderingConstant name="false_yes_day_2" value="#8f00bf00"/>
+	<renderingConstant name="false_yes_night_2" value="#8f00ff00"/>
+
+
+	<text>
+		<switch natureReserves="true" minzoom="13">
+			<switch textOrder="103" textSize="12" textItalic="true" textWrapWidth="20" textHaloRadius="1" textHaloColor="#ccffffff">
+
+				<switch noPolygons="true">
+					<!-- polygon label in adjusted color -->
+					<case tag="boundary" value="protected_area" additional="protect_class=14" textColor="$true_day_2">
+						<apply_if nightMode="true" textColor="$true_night_2" textHaloColor="#aa444444"/>
+						<apply_if additional="access=no" textColor="$true_no_day_2">
+							<apply_if nightMode="true" textColor="$true_no_night_2"/>
+						</apply_if>
+						<apply_if additional="access=yes" textColor="$true_yes_day_2">
+							<apply_if nightMode="true" textColor="$true_yes_night_2"/>
+						</apply_if>
+					</case>
+
+					<!-- text on boundary in adjusted color -->
+					<case tag="osmand_protected_area" value="line" additional="protect_class=14" textColor="$true_day_2" minzoom="15" textOnPath="true" textMinDistance="100">
+						<apply_if nightMode="true" textColor="$true_night_2" textHaloColor="#aa444444"/>
+						<apply_if additional="access=no" textColor="$true_no_day_2">
+							<apply_if nightMode="true" textColor="$true_no_night_2"/>
+						</apply_if>
+						<apply_if additional="access=yes" textColor="$true_yes_day_2">
+							<apply_if nightMode="true" textColor="$true_yes_night_2"/>
+						</apply_if>
+					</case>
+				</switch>
+
+				<switch noPolygons="false">
+					<!-- polygon label in adjusted color -->
+					<case tag="boundary" value="protected_area" additional="protect_class=14" textColor="$false_day_2">
+						<apply_if nightMode="true" textColor="$false_night_2" textHaloColor="#aa444444"/>
+						<apply_if additional="access=no" textColor="$false_no_day_2">
+							<apply_if nightMode="true" textColor="$false_no_night_2"/>
+						</apply_if>
+						<apply_if additional="access=yes" textColor="$false_yes_day_2">
+							<apply_if nightMode="true" textColor="$false_yes_night_2"/>
+						</apply_if>
+					</case>
+
+					<!-- text on boundary in adjusted color -->
+					<case tag="osmand_protected_area" value="line" additional="protect_class=14" textColor="$false_day_2" minzoom="15" textOnPath="true" textMinDistance="100">
+						<apply_if nightMode="true" textColor="$false_night_2" textHaloColor="#aa444444"/>
+						<apply_if additional="access=no" textColor="$false_no_day_2">
+							<apply_if nightMode="true" textColor="$false_no_night_2"/>
+						</apply_if>
+						<apply_if additional="access=yes" textColor="$false_yes_day_2">
+							<apply_if nightMode="true" textColor="$false_yes_night_2"/>
+						</apply_if>
+					</case>
+				</switch>
+
+			</switch>
+		</switch>
+	</text>
+
+
+	<point>
+	</point>
+
+
+	<polygon>
+		<switch natureReserves="true" minzoom="11">
+
+			<switch noPolygons="true">
+				<!-- shading is switched off, only borders of protected areas are displayed -->
+				<case tag="boundary" value="protected_area" additional="protect_class=14" color="$null" color_2="$true_day_2">
+					<apply_if nightMode="true" color_2="$true_night_2"/>
+					<apply_if additional="access=no" color_2="$true_no_day_2">
+						<apply_if nightMode="true" color_2="$true_no_night_2"/>
+					</apply_if>
+					<apply_if additional="access=yes" color_2="$true_yes_day_2">
+						<apply_if nightMode="true" color_2="$true_yes_night_2"/>
+					</apply_if>
+					<apply_if maxzoom="13" strokeWidth_2="2:2" pathEffect_2="12_3">
+						<apply_if nightMode="true" strokeWidth_2="1:1"/>
+					</apply_if>
+					<apply_if minzoom="14" strokeWidth_2="3.5:3.5" pathEffect_2="15_6">
+						<apply_if nightMode="true" strokeWidth_2="2.5:2.5"/>
+					</apply_if>
+				</case>
+			</switch>
+
+			<switch noPolygons="false">
+				<!-- shading is switched on, protected areas are shaded -->
+				<case tag="boundary" value="protected_area" additional="protect_class=14" color="$false_day" color_2="$false_day_2">
+					<apply_if nightMode="true" color="$false_night" color_2="$false_night_2"/>
+					<apply_if additional="access=no" color="$false_no_day" color_2="$false_no_day_2">
+						<apply_if nightMode="true" color="$false_no_night" color_2="$false_no_night_2"/>
+					</apply_if>
+					<apply_if additional="access=yes" color="$false_yes_day" color_2="$false_yes_day_2">
+						<apply_if nightMode="true" color="$false_yes_night" color_2="$false_yes_night_2"/>
+					</apply_if>
+					<apply_if maxzoom="13" strokeWidth_2="1.5:1.5" pathEffect_2="12_3">
+						<apply_if nightMode="true" strokeWidth_2="0.5:0.5"/>
+					</apply_if>
+					<apply_if minzoom="14" strokeWidth_2="2.5:2.5" pathEffect_2="15_6">
+						<apply_if nightMode="true" strokeWidth_2="1.5:1.5"/>
+					</apply_if>
+				</case>
+			</switch>
+
+		</switch>
+	</polygon>
+
+
+	<line>
+		<switch>
+			<!--	makes the original line rendered by default.render.xml invisible but
+					keeps the line as an object and thus renders the correponding textOnPath -->
+			<case tag="osmand_protected_area" value="line" additional="protect_class=14" order="$null"/>
+		</switch>
+	</line>
+
+
+</renderingStyle>
